@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+.heading { @apply font-display text-3xl font-bold tracking-tight md:text-4xl; }
+.wrap { @apply mx-auto max-w-6xl px-5; }
+
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+@keyframes sun-spin { to { transform: rotate(360deg); } }
+@keyframes field-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.sun-spin { transform-origin: 470px 110px; animation: sun-spin 60s linear infinite; }
+.field-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: field-sway 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sun-spin, .field-sway { animation: none; } }
+
+.dark-show { display: none; }
+[data-theme="haatdark"] .dark-show { display: block; }
+[data-theme="haatdark"] .dark-hide { display: none; }
+/* cards and inputs use bg-white, so repaint them in dark mode */
+[data-theme="haatdark"] .bg-white { background-color: #1A2618; }
+[data-theme="haatdark"] .bg-white\/85 { background-color: rgb(17 26 16 / 0.85); }
+
+/* farmers bending and lifting their seedlings */
+@keyframes farmer-work { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+.farmer-work { transform-box: fill-box; transform-origin: 50% 100%; animation: farmer-work 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .farmer-work { animation: none; } }
