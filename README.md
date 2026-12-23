@@ -23,6 +23,10 @@ Mangoes, rice, honey and fish often pass through several middlemen before reachi
 
 **Test payment card:** `4242 4242 4242 4242`, any future expiry date and any CVC.
 
+1. The buyer places a pre-order and is redirected to Stripe Checkout.
+2. After payment, the server checks the session with Stripe before confirming the order.
+3. The batch stock is reduced with an atomic update, so a batch cannot be oversold.
+
 ## Key features
 - Three roles (buyer, operator, admin), each with its own dashboard
 - Email/password and Google login with BetterAuth, and JWT role protection on the API
