@@ -5,16 +5,24 @@ import { Send } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/apiFetch";
+import { art } from "@/lib/art";
 
-const ideas = ["I need 10 kg of good mango in Dhaka this month", "Which rice batch is the cheapest?", "How do I store hilsa at home?"];
-const batchLink = /(\[[^\]]+\]\(\/batches\/[a-f0-9]{24}\))/;
+const ideas = ["I need 10 kg of good mango in Dhaka this month", "Which rice batch is the cheapest?", "Suggest something from Rajshahi under ৳3,000", "How do I store hilsa at home?"];
 
-// Turns [Title](/batches/ID) into a real link. Everything else stays plain text.
-function Message({ text }) {
-  return text.split(batchLink).map((part, i) => {
-    const m = part.match(/^\[([^\]]+)\]\((\/batches\/[a-f0-9]{24})\)$/);
-    return m ? <Link key={i} href={m[2]} className="link font-semibold text-primary">{m[1]}</Link> : <span key={i}>{part}</span>;
-  });
+// Links become bold titles, because each batch also gets a card below the answer
+const plain = (text) => text.replace(/\[([^\]]+)\]\(\/batches\/[a-f0-9]{24}\)/g, "$1").replaceAll("**", "");
+
+function Card({ batch: b }) {
+  return (
+    <Link href={`/batches/${b._id}`} className="flex items-center gap-3 rounded-2xl border border-base-300 bg-white p-2 pr-4 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg">
+      <img src={b.image || art(b.category, b.cropName)} alt="" className="h-14 w-16 shrink-0 rounded-xl object-cover" />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-semibold">{b.title}</span>
+        <span className="block truncate text-xs opacity-60">{b.farmName}, {b.district} · {b.availableKg} kg left</span>
+      </span>
+      <b className="font-display text-lg text-primary">৳{b.pricePerKg}<span className="text-xs font-normal opacity-60">/kg</span></b>
+    </Link>
+  );
 }
 
 export default function AssistantChat() {
@@ -36,8 +44,8 @@ export default function AssistantChat() {
     setError("");
     setBusy(true);
     try {
-      const { reply } = await apiFetch("/api/ai/chat", { method: "POST", body: JSON.stringify({ messages: next }) });
-      setMessages([...next, { role: "model", text: reply }]);
+      const { reply, batches } = await apiFetch("/api/ai/chat", { method: "POST", body: JSON.stringify({ messages: next }) });
+      setMessages([...next, { role: "model", text: reply, batches }]);
     } catch (err) {
       // Put the question back in the box so one click on Send tries again
       setMessages(messages);
@@ -60,28 +68,42 @@ export default function AssistantChat() {
     );
   }
   return (
-    <div className="wrap max-w-2xl py-12">
-      <h1 className="heading">Harvest Assistant <span className="badge badge-secondary align-middle">AI</span></h1>
-      <p className="mb-6 opacity-70">Tell me your kg, budget or district. I suggest open batches from KrishiHaat.</p>
-      <div className="flex h-[28rem] flex-col gap-3 overflow-y-auto rounded-box border border-base-300 bg-white p-5">
-        {messages.length === 0 && (
-          <div className="m-auto flex flex-wrap justify-center gap-2">
-            {ideas.map((q) => <button key={q} onClick={() => send(q)} className="btn btn-sm btn-outline">{q}</button>)}
+    <div className="wrap py-12">
+      <h1 className="heading">AI Harvest Assistant</h1>
+      <p className="mb-6 max-w-xl opacity-70">Ask in your own words. It reads the open batches and suggests what fits your need and budget.</p>
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_18rem]">
+        <div className="min-w-0 overflow-hidden rounded-box border border-base-300 bg-white shadow-xl">
+          <div className="flex items-center gap-3 bg-accent px-5 py-3 text-white">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-secondary font-bold text-accent">AI</span>
+            <span className="flex-1"><b className="block">Harvest Assistant</b><span className="text-xs opacity-70">Answers from live KrishiHaat batches</span></span>
+            <button type="button" onClick={() => { setMessages([]); setError(""); }} disabled={busy} className="btn btn-ghost btn-sm">New chat</button>
           </div>
-        )}
-        {messages.map((m, i) => (
-          <p key={i} className={`max-w-[85%] whitespace-pre-wrap rounded-box px-4 py-2 ${m.role === "user" ? "self-end bg-primary text-white" : "self-start bg-base-200"}`}>
-            <Message text={m.text} />
-          </p>
-        ))}
-        {busy && <div className="self-start rounded-box bg-base-200 px-4 py-3"><span className="loading loading-dots loading-sm" aria-label="The assistant is thinking" /></div>}
-        <div ref={end} />
+          <div className="flex h-[30rem] flex-col gap-3 overflow-y-auto p-5">
+            {messages.length === 0 && <p className="m-auto max-w-xs text-center opacity-60">🌾 Tell me the crop, kg, district or budget you have in mind.</p>}
+            {messages.map((m, i) => m.role === "user" ? (
+              <p key={i} className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-primary px-4 py-2 text-white">{m.text}</p>
+            ) : (
+              <div key={i} className="flex w-full max-w-[92%] flex-col gap-2 self-start">
+                <p className="whitespace-pre-wrap rounded-3xl rounded-bl-md bg-base-200 px-4 py-3 leading-relaxed">{plain(m.text)}</p>
+                {m.batches?.map((b) => <Card key={b._id} batch={b} />)}
+              </div>
+            ))}
+            {busy && <div className="self-start rounded-3xl bg-base-200 px-4 py-3"><span className="loading loading-dots loading-sm" aria-label="The assistant is thinking" /></div>}
+            <div ref={end} />
+          </div>
+          {error && <p role="alert" className="mx-4 rounded-box bg-error/10 p-3 text-error">{error}</p>}
+          <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-base-300 p-4">
+            <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} placeholder="Ask about crops, kg, budget or district…" aria-label="Your question" className="input input-bordered min-w-0 flex-1 rounded-full bg-white" />
+            <button disabled={busy || !input.trim()} className="btn btn-primary" aria-label="Send"><Send size={18} /></button>
+          </form>
+        </div>
+        <aside className="rounded-box border border-base-300 bg-white p-5">
+          <h2 className="mb-3 font-display text-xl font-bold">Try asking</h2>
+          <div className="flex flex-col gap-2">
+            {ideas.map((q) => <button key={q} type="button" disabled={busy} onClick={() => send(q)} className="rounded-2xl bg-base-200 px-4 py-2 text-left text-sm transition hover:bg-secondary/30">{q}</button>)}
+          </div>
+        </aside>
       </div>
-      {error && <p role="alert" className="mt-3 rounded-box bg-error/10 p-3 text-error">{error}</p>}
-      <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="mt-4 flex gap-2">
-        <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} placeholder="Ask about a crop, district or budget" aria-label="Your question" className="input input-bordered flex-1 bg-white" />
-        <button disabled={busy || !input.trim()} className="btn btn-primary" aria-label="Send"><Send size={18} /></button>
-      </form>
     </div>
   );
 }
