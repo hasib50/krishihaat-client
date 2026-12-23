@@ -18,6 +18,7 @@ Mangoes, rice, honey and fish often pass through several middlemen before reachi
 |---|---|---|
 | Admin | admin@krishihaat.com | Admin@123 |
 | Operator (verified) | karim@krishihaat.com | Operator@123 |
+| Operator (waiting for verification) | motin@krishihaat.com | Operator@123 |
 | Buyer | user@krishihaat.com | User@123 |
 
 **Test payment card:** `4242 4242 4242 4242`, any future expiry date and any CVC.
