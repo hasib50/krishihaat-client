@@ -19,7 +19,7 @@ export default async function BatchDetails({ params }) {
     <section className="wrap grid gap-10 py-14 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <div className={`grid aspect-[16/10] place-items-center overflow-hidden rounded-box bg-gradient-to-b ${tone}`}>
-          <img src={batch.image || art(batch.category, batch.cropName)} alt={batch.title} className="h-full w-full object-cover" />
+          <img src={batch.image || art(batch.category, batch.cropName)} alt={batch.title} className="slow-zoom h-full w-full object-cover" />
         </div>
         <p className="mt-8 text-sm opacity-70">{batch.cropName} · {batch.category}</p>
         <h1 className="heading mt-1">{batch.title}</h1>

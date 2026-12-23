@@ -11,7 +11,7 @@ export default function BatchCard({ batch, index = 0 }) {
       className="group flex h-full flex-col overflow-hidden rounded-box border border-base-300 bg-white hover:shadow-xl">
       <div className={`relative grid aspect-[4/3] place-items-center bg-gradient-to-b ${batch.tone}`}>
         {batch.image
-          ? <img src={batch.image} alt={batch.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          ? <img src={batch.image} alt={batch.title} className="slow-zoom absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           : <span role="img" aria-label={batch.title} className="text-8xl transition duration-500 group-hover:scale-125">{batch.icon}</span>}
         {left === 0 && <span className="badge badge-neutral absolute right-4 top-4">Sold Out</span>}
       </div>
