@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, BadgeCheck, Search, Wheat } from "lucide-react";
-import FarmScene from "./FarmScene";
 
 const rise = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0 } };
 const chips = ["Mango", "Hilsa", "Rice", "Honey", "Chili"];
@@ -46,7 +45,10 @@ export default function Hero({ stats }) {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.2 }} className="relative mx-auto w-full max-w-xl pb-8">
-          <div className="aspect-[6/5] overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-2xl"><FarmScene /></div>
+          <div className="relative aspect-[6/5] overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-2xl">
+            <motion.img src="/hero.jpg" alt="Farmers holding rice seedlings in a paddy field at sunrise" className="h-full w-full object-cover object-right" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.5, ease: "easeOut" }} />
+            <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white">AI generated image</span>
+          </div>
           <motion.div animate={{ y: [0, -8, 0], rotate: [3, 1, 3] }} transition={{ duration: 6, repeat: Infinity }} className="absolute -bottom-2 right-3 w-64 rounded-2xl bg-white p-4 text-base-content shadow-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Sample pre-order</p>
             <p className="font-display text-lg font-bold">Rajshahi Himsagar</p>
@@ -56,7 +58,7 @@ export default function Hero({ stats }) {
           <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity }} className="absolute -left-5 top-12 flex items-center gap-3 rounded-box bg-white p-3 pr-5 text-base-content shadow-xl">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-success/15 text-success"><BadgeCheck /></span><span className="text-sm font-semibold">Verified farmers</span>
           </motion.div>
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute -right-3 top-24 hidden items-center gap-3 rounded-box bg-white p-3 pr-5 text-base-content shadow-xl sm:flex">
+          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute -left-5 bottom-10 hidden items-center gap-3 rounded-box bg-white p-3 pr-5 text-base-content shadow-xl sm:flex">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondary/30"><Wheat /></span><span className="text-sm font-semibold">Fresh after harvest</span>
           </motion.div>
         </motion.div>
