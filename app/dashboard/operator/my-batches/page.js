@@ -46,7 +46,7 @@ export default function MyBatches() {
         <ul className="flex flex-col gap-3">
           {shown.map((b) => (
             <li key={b._id} className="grid items-center gap-3 rounded-box border border-base-300 bg-white p-5 transition hover:border-primary/40 hover:shadow-md lg:grid-cols-[2fr_1fr_1fr_1fr_auto_auto]">
-              <div className="flex items-center gap-3"><Thumb src={b.image || art(b.category)} name={b.title} /><div><p className="font-semibold">{b.title}</p><p className="text-sm opacity-70">{b.cropName}</p></div></div>
+              <div className="flex items-center gap-3"><Thumb src={b.image || art(b.category, b.cropName)} name={b.title} /><div><p className="font-semibold">{b.title}</p><p className="text-sm opacity-70">{b.cropName}</p></div></div>
               <p className="text-sm">{formatDate(b.harvestDate)}</p>
               <p>{b.totalKg - b.availableKg} / {b.totalKg} kg</p>
               <p>৳{b.pricePerKg}</p>

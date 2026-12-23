@@ -48,7 +48,7 @@ export default function ManageCrops() {
         <ul className="flex flex-col gap-3">
           {crops.map((c) => (
             <li key={c._id} className="grid items-center gap-3 rounded-box border border-base-300 bg-white p-5 transition hover:border-primary/40 hover:shadow-md md:grid-cols-[2fr_1fr_1fr_auto_auto]">
-              <div className="flex items-center gap-3"><Thumb src={c.image || art(c.category)} name={c.name} /><p className="font-semibold">{c.name}</p><p>{c.category}</p><p className="text-sm">{c.season}</p></div>
+              <div className="flex items-center gap-3"><Thumb src={c.image || art(c.category, c.name)} name={c.name} /><p className="font-semibold">{c.name}</p><p>{c.category}</p><p className="text-sm">{c.season}</p></div>
               <StatusBadge status={c.isActive ? "open" : "cancelled"} />
               <div className="flex flex-wrap gap-2">
                 <button className="btn btn-sm" onClick={() => setForm(c)}>Edit</button>

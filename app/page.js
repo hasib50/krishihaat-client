@@ -5,6 +5,7 @@ import StatsStrip from "@/components/StatsStrip";
 import Marquee from "@/components/Marquee";
 import Testimonials from "@/components/Testimonials";
 import BatchCard from "@/components/BatchCard";
+import { art } from "@/lib/art";
 import AssistantChat from "@/components/AssistantChat";
 import Reveal from "@/components/Reveal";
 import { getBatches, getPublicStats } from "@/lib/api";
@@ -18,8 +19,6 @@ const crops = [
   ["Khalisha Honey", "March to May", "🍯", "from-orange-100 to-orange-300", "Honey"], ["Bogura Red Chili", "December to March", "🌶️", "from-rose-100 to-rose-300", "Chili"],
   ["Khejur Gur", "December to February", "🍯", "from-orange-100 to-amber-300", "Gur"], ["Diamond Potato", "January to March", "🥔", "from-lime-100 to-green-300", "Potato"],
 ];
-// same order as the crops list
-const pictures = ["fruit", "fruit", "rice", "fish", "honey", "spice", "gur", "vegetable"];
 const trust = [
   [ShieldCheck, "Verified farmer groups", "Every operator is checked by our admin before posting a batch."],
   [Wallet, "A fairer price", "Fewer middlemen, so farmers earn more and you pay less."],
@@ -70,7 +69,7 @@ export default async function Home() {
           {crops.map(([name, season, icon, tone, search], i) => (
             <Reveal key={name} delay={(i % 4) * 0.08}>
               <Link href={`/batches?search=${search}`} className="group block overflow-hidden rounded-box border border-base-300 bg-white transition hover:-translate-y-1 hover:shadow-lg">
-                <div className={`aspect-[4/3] overflow-hidden bg-gradient-to-b ${tone}`}><img src={`/crops/${pictures[i]}.svg`} alt={name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+                <div className={`aspect-[4/3] overflow-hidden bg-gradient-to-b ${tone}`}><img src={art(null, name)} alt={name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
                 <div className="p-4"><p className="font-semibold">{name}</p><p className="text-sm opacity-70">{season}</p></div>
               </Link>
             </Reveal>
