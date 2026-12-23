@@ -46,8 +46,7 @@ export default function Hero({ stats }) {
 
         <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.2 }} className="relative mx-auto w-full max-w-xl pb-8">
           <div className="relative aspect-[6/5] overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-2xl">
-            <motion.img src="/hero.jpg" alt="Farmers holding rice seedlings in a paddy field at sunrise" className="h-full w-full object-cover object-right" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.5, ease: "easeOut" }} />
-            <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white">AI generated image</span>
+            <motion.img src="/hero.jpg" alt="Farmers holding rice seedlings in a paddy field at sunrise" className="h-full w-full object-cover object-right" animate={{ scale: [1, 1.08, 1], y: [0, -6, 0] }} transition={{ duration: 10, ease: "easeInOut", repeat: Infinity }} />
           </div>
           <motion.div animate={{ y: [0, -8, 0], rotate: [3, 1, 3] }} transition={{ duration: 6, repeat: Infinity }} className="absolute -bottom-2 right-3 w-64 rounded-2xl bg-white p-4 text-base-content shadow-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Sample pre-order</p>
