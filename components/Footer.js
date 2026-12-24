@@ -17,6 +17,7 @@ const heading = "mb-4 font-display text-lg font-bold text-white";
 export default function Footer() {
   return (
     <footer className="bg-accent text-white/80">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" className="block h-10 w-full bg-base-100 text-accent"><path fill="currentColor" d="M0 30C240 70 480 0 720 25s480 45 720 0v35H0Z" /></svg>
       <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo light />
