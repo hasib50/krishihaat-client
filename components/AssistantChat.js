@@ -69,6 +69,7 @@ export default function AssistantChat() {
   }
   return (
     <div className="wrap py-12">
+      <p className="mb-1 font-semibold text-primary">আপনার ফসল সহকারী</p>
       <h1 className="heading">AI Harvest Assistant</h1>
       <p className="mb-6 max-w-xl opacity-70">Ask in your own words. It reads the open batches and suggests what fits your need and budget.</p>
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_18rem]">
