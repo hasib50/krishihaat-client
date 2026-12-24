@@ -59,3 +59,9 @@ npm run dev
 ```
 
 *The banner images are AI generated.*
+
+# Features Add by Myself
+1.  Downloadable PDF receipt (with logo and watermark) for every paid order
+2.  Playful animated touches on the payment success page: a butterfly, bees and a cartoon illustration
+3. The banner images are AI generated.
+The butterfly, bee and cartoon illustrations were added by me and are [AI generated / free to use from SITE NAME / drawn with SVG and CSS].
