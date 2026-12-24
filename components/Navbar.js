@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 import UserMenu from "./UserMenu";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
+import Butterfly from "./Butterfly";
 
 const links = [["/", "Home"], ["/batches", "Harvest Batches"], ["/assistant", "AI Assistant"], ["/about", "About"]];
 
@@ -20,7 +21,8 @@ export default function Navbar() {
     </Link>
   ));
   return (
-    <header className="sticky top-0 z-30 border-b border-base-300 bg-base-100/85 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-base-300 bg-base-100/85 backdrop-blur">
+      <Butterfly />
       <nav className="wrap flex h-20 items-center justify-between gap-2">
         <Logo />
         <div className="hidden gap-1 lg:flex">{items}</div>
