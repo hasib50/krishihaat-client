@@ -21,15 +21,15 @@ export default function Navbar() {
     </Link>
   ));
   return (
-        <header className="sticky top-0 z-30 border-b border-base-300 bg-base-100/85 backdrop-blur">
-      <Butterfly />
+    <header className="sticky top-0 z-30 border-b border-base-300 bg-base-100/85 backdrop-blur">
       <nav className="wrap flex h-20 items-center justify-between gap-2">
         <Logo />
         <div className="hidden gap-1 lg:flex">{items}</div>
         <div className="flex items-center gap-2">
-        <form action="/batches" className="hidden items-center gap-2 rounded-full bg-base-200 px-4 py-2 xl:flex">
+        <form action="/batches" className="relative hidden items-center gap-2 rounded-full bg-base-200 px-4 py-2 xl:flex">
           <Search size={16} className="opacity-50" />
           <input name="search" placeholder="Search harvests" aria-label="Search harvests" className="w-36 bg-transparent text-sm outline-none transition-all focus:w-48" />
+          <Butterfly />
         </form>
         <ThemeToggle />
         <UserMenu />

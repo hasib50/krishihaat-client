@@ -15,7 +15,7 @@ const Wing = () => (
 export default function Butterfly() {
   return (
     <MotionConfig reducedMotion="user">
-      <svg viewBox="0 0 100 84" aria-hidden="true" className="pointer-events-none absolute bottom-0 left-3 hidden h-9 w-11 -rotate-12 drop-shadow-md sm:block">
+      <svg viewBox="0 0 100 84" aria-hidden="true" className="pointer-events-none absolute -top-3.5 right-1 h-6 w-7 rotate-12 drop-shadow-md">
         <defs>
           <radialGradient id="wing" cx="49" cy="44" r="46" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#7a3306" /><stop offset=".45" stopColor="#f07f13" /><stop offset=".9" stopColor="#ffb52e" />
