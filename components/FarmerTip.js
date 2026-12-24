@@ -10,8 +10,9 @@ export default function FarmerTip() {
           কী কিনবেন বুঝছেন না? AI-এর সাহায্য নিন!
           <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-primary" />
         </motion.p>
-        <motion.img src="/farmer.jpg" alt="A smiling farmer in a woven hat" className="mt-4 h-48 w-48 rounded-full border-4 border-white object-cover shadow-xl"
-          animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
+        <motion.img src="/farmer-woman.png" alt="A cartoon woman farmer" className="mt-3 h-72 w-auto object-contain drop-shadow-xl"
+          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/farmer.jpg"; }}
+          style={{ originY: 1 }} animate={{ y: [0, -5, 0], rotate: [-1.5, 1.5, -1.5] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
       </div>
     </MotionConfig>
   );
