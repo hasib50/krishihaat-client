@@ -21,7 +21,7 @@ export default function Navbar() {
   ));
   return (
     <header className="sticky top-0 z-30 border-b border-base-300 bg-base-100/85 backdrop-blur">
-      <nav className="mx-auto max-w-7xl px-5 flex h-20 items-center justify-between gap-2">
+      <nav className="wrap flex h-20 items-center justify-between gap-2">
         <Logo />
         <div className="hidden gap-1 lg:flex">{items}</div>
         <div className="flex items-center gap-2">
