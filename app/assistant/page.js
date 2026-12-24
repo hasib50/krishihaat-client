@@ -1,5 +1,5 @@
 import AssistantChat from "@/components/AssistantChat";
 
 export default function Page() {
-  return <AssistantChat />;
+  return <div className="beam-zone"><AssistantChat /></div>;
 }

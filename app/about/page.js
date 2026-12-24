@@ -18,7 +18,7 @@ const roles = [
 
 export default function About() {
   return (
-    <>
+    <div className="beam-zone">
       <section className="bg-accent py-20 text-center text-white">
         <div className="wrap max-w-3xl">
           <h1 className="font-display text-4xl font-bold md:text-6xl">From the farmer to your table, with no middlemen</h1>
@@ -54,6 +54,6 @@ export default function About() {
         <h2 className="heading mb-6">Start with this season's harvest</h2>
         <Link href="/batches" className="btn btn-primary btn-lg">Browse Harvests</Link>
       </section>
-    </>
+    </div>
   );
 }
