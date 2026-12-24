@@ -1,4 +1,5 @@
 "use client";
+import FarmerTip from "./FarmerTip";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
@@ -98,12 +99,15 @@ export default function AssistantChat() {
             <button disabled={busy || !input.trim()} className="btn btn-primary" aria-label="Send"><Send size={18} /></button>
           </form>
         </div>
+        <div className="flex flex-col gap-6">
         <aside className="rounded-box border border-base-300 bg-white p-5">
           <h2 className="mb-3 font-display text-xl font-bold">Try asking</h2>
           <div className="flex flex-col gap-2">
             {ideas.map((q) => <button key={q} type="button" disabled={busy} onClick={() => send(q)} className="rounded-2xl bg-base-200 px-4 py-2 text-left text-sm transition hover:bg-secondary/30">{q}</button>)}
           </div>
         </aside>
+        <FarmerTip />
+        </div>
       </div>
     </div>
   );
