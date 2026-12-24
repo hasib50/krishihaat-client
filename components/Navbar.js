@@ -16,7 +16,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const items = links.map(([href, label]) => (
     <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined}
-      className={`rounded-full px-4 py-2 font-medium transition ${path === href ? "bg-primary text-primary-content" : "hover:bg-base-200"}`}>
+      className={`whitespace-nowrap rounded-full px-3 py-2 font-medium transition 2xl:px-4 ${path === href ? "bg-primary text-primary-content" : "hover:bg-base-200"}`}>
       {label}{href === "/assistant" && <span className="badge badge-secondary badge-xs ml-2">AI</span>}
     </Link>
   ));
@@ -28,7 +28,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
         <form action="/batches" className="relative hidden items-center gap-2 rounded-full bg-base-200 px-4 py-2 xl:flex">
           <Search size={16} className="opacity-50" />
-          <input name="search" placeholder="Search harvests" aria-label="Search harvests" className="w-36 bg-transparent text-sm outline-none transition-all focus:w-48" />
+          <input name="search" placeholder="Search harvests" aria-label="Search harvests" className="w-28 bg-transparent text-sm outline-none transition-all focus:w-36 2xl:w-36 2xl:focus:w-48" />
           <Butterfly />
         </form>
         <ThemeToggle />
