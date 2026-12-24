@@ -60,3 +60,13 @@ html { scroll-behavior: smooth; }
 }
 @keyframes beam { to { --beam: 360deg; } }
 @media (prefers-reduced-motion: reduce) { :is(.beam, .beam-zone .border.rounded-box)::after { animation: none; display: none; } }
+
+.bee { position: absolute; top: 2.5rem; left: -5%; font-size: 1.6rem; pointer-events: none; animation: bee 18s linear infinite; }
+@keyframes bee {
+  0% { left: -5%; translate: 0 0; }
+  25% { translate: 0 30px; }
+  50% { translate: 0 -10px; }
+  75% { translate: 0 25px; }
+  100% { left: 105%; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bee { display: none; } }
