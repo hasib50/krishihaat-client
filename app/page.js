@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck, Sprout, Wallet, Truck } from "lucide-react";
 import Hero from "@/components/Hero";
+import Highlights from "@/components/Highlights";
 import StatsStrip from "@/components/StatsStrip";
 import Marquee from "@/components/Marquee";
 import Testimonials from "@/components/Testimonials";
@@ -32,6 +33,7 @@ export default async function Home() {
   return (
     <>
       <Hero stats={stats} />
+      <Highlights />
       <StatsStrip stats={stats} />
       <section className="wrap py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
