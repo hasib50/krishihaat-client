@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, Sprout, Wallet, Truck } from "lucide-react";
+import { HowItWorks, WhyFarmers } from "@/components/HowAndWhy";
 import Hero from "@/components/Hero";
 import Highlights from "@/components/Highlights";
 import StatsStrip from "@/components/StatsStrip";
@@ -13,18 +13,11 @@ import { getBatches, getPublicStats } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
-const steps = [["Choose a harvest", "See the farm, district and harvest date."], ["Pre-order in kg", "Book the amount your family needs."], ["Pay securely", "Checkout through Stripe."], ["Get it delivered", "Your order ships after harvest."]];
 const crops = [
   ["Himsagar Mango", "May to July", "🥭", "from-amber-100 to-amber-300", "Himsagar"], ["Langra Mango", "June to July", "🥭", "from-lime-100 to-lime-300", "Langra"],
   ["Chinigura Rice", "November to January", "🌾", "from-yellow-100 to-yellow-300", "Chinigura"], ["Padma Hilsa", "June to October", "🐟", "from-sky-100 to-sky-300", "Hilsa"],
   ["Khalisha Honey", "March to May", "🍯", "from-orange-100 to-orange-300", "Honey"], ["Bogura Red Chili", "December to March", "🌶️", "from-rose-100 to-rose-300", "Chili"],
   ["Khejur Gur", "December to February", "🍯", "from-orange-100 to-amber-300", "Gur"], ["Diamond Potato", "January to March", "🥔", "from-lime-100 to-green-300", "Potato"],
-];
-const trust = [
-  [ShieldCheck, "Verified farmer groups", "Every operator is checked by our admin before posting a batch."],
-  [Wallet, "A fairer price", "Fewer middlemen, so farmers earn more and you pay less."],
-  [Sprout, "Know your source", "See the farm, district and harvest date before you order."],
-  [Truck, "Delivered after harvest", "Your produce is picked, packed and sent fresh."],
 ];
 
 export default async function Home() {
@@ -46,23 +39,7 @@ export default async function Home() {
       </section>
       <Marquee />
       <section id="assistant" className="scroll-mt-24"><AssistantChat /></section>
-      <section id="how" className="scroll-mt-24 bg-base-200 py-20">
-        <div className="wrap">
-          <p className="mb-1 font-semibold text-primary">কীভাবে কাজ করে</p>
-          <h2 className="heading mb-10">How KrishiHaat works</h2>
-          <ol className="grid gap-8 md:grid-cols-4">
-            {steps.map(([title, text], i) => (
-              <li key={title} className="border-t-4 border-dashed border-secondary pt-5">
-                <Reveal delay={i * 0.12}>
-                  <span className="font-display text-4xl text-primary">{i + 1}</span>
-                  <h3 className="mt-2 text-xl font-semibold">{title}</h3>
-                  <p className="opacity-70">{text}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <HowItWorks />
       <section className="wrap py-20">
         <p className="mb-1 font-semibold text-primary">মৌসুমের ফসল</p>
         <h2 className="heading">Crops in season</h2>
@@ -78,22 +55,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
-      <section className="bg-base-200 py-20">
-        <div className="wrap">
-          <p className="mb-1 font-semibold text-primary">কেন কৃষকের কাছ থেকে</p>
-          <h2 className="heading mb-10">Why buy from farmers</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {trust.map(([Icon, title, text], i) => (
-              <Reveal key={title} delay={i * 0.1} className="h-full">
-                <div className="h-full rounded-box border border-base-300 bg-white p-6">
-                  <Icon className="mb-4 text-primary" size={32} />
-                  <h3 className="mb-2 text-lg font-semibold">{title}</h3><p className="opacity-70">{text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WhyFarmers />
       <Testimonials />
       <section className="wrap py-20">
         <Reveal className="rounded-box bg-accent px-8 py-16 text-center text-white">
