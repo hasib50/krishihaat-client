@@ -13,7 +13,7 @@ export function HowItWorks() {
           <h2 className="heading">How KrishiHaat works</h2>
         </div>
         <div className="relative mt-16">
-          <div className="absolute left-[12%] right-[12%] top-0 hidden border-t-2 border-dashed border-secondary lg:block" />
+        
           <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([Icon, title, text], i) => (
               <li key={title}>
