@@ -112,7 +112,7 @@ export default function DashboardLayout({ children }) {
             <Link href="/" className="btn btn-ghost btn-sm hidden sm:flex">View site</Link>
             <ThemeToggle />
             <div className="hidden text-right sm:block"><p className="font-semibold leading-tight">{data.user.name}</p><span className="badge badge-secondary badge-sm capitalize">{role}</span></div>
-            <Avatar user={data.user} />
+            <Link href="/dashboard/profile" aria-label="Edit profile" className="rounded-full ring-primary transition hover:ring-2"><Avatar user={data.user} /></Link>
           </div>
         </header>
         <main className="p-5 md:p-8">{children}</main>
