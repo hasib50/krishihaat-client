@@ -6,7 +6,7 @@ import StatsStrip from "@/components/StatsStrip";
 import Marquee from "@/components/Marquee";
 import Testimonials from "@/components/Testimonials";
 import BatchCard from "@/components/BatchCard";
-import { art } from "@/lib/art";
+import CropsInSeason from "@/components/CropsInSeason";
 import AssistantChat from "@/components/AssistantChat";
 import Reveal from "@/components/Reveal";
 import { getBatches, getPublicStats } from "@/lib/api";
@@ -40,21 +40,7 @@ export default async function Home() {
       <Marquee />
       <section id="assistant" className="scroll-mt-24"><AssistantChat /></section>
       <HowItWorks />
-      <section className="wrap py-20">
-        <p className="mb-1 font-semibold text-primary">মৌসুমের ফসল</p>
-        <h2 className="heading">Crops in season</h2>
-        <p className="mb-10 mt-2 opacity-70">Tap a crop to see its open batches.</p>
-        <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-          {crops.map(([name, season, icon, tone, search], i) => (
-            <Reveal key={name} delay={(i % 4) * 0.08}>
-              <Link href={`/batches?search=${search}`} className="group block overflow-hidden rounded-box border border-base-300 bg-white transition hover:-translate-y-1 hover:shadow-lg">
-                <div className={`aspect-[4/3] overflow-hidden bg-gradient-to-b ${tone}`}><img src={art(null, name)} alt={name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
-                <div className="p-4"><p className="font-semibold">{name}</p><p className="text-sm opacity-70">{season}</p></div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <CropsInSeason crops={crops} />
       <WhyFarmers />
       <Testimonials />
       <section className="wrap py-20">
