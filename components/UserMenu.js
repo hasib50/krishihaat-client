@@ -8,7 +8,7 @@ export default function UserMenu() {
   const { data, isPending } = authClient.useSession();
   if (isPending) return <span className="skeleton h-10 w-24" />;
   if (!data) return (
-    <div className="flex gap-2">
+    <div className="hidden gap-2 lg:flex">
       <Link href="/login" className="btn btn-ghost btn-sm">Login</Link>
       <Link href="/register" className="btn btn-secondary btn-sm">Register</Link>
     </div>
