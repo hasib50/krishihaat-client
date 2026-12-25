@@ -45,6 +45,10 @@ export default function Navbar() {
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden lg:hidden">
             <div className="wrap flex flex-col gap-1 pb-4">
+              <form action="/batches" className="mb-2 flex items-center gap-2 rounded-full bg-base-200 px-4 py-3 xl:hidden">
+                <Search size={16} className="opacity-50" />
+                <input name="search" placeholder="Search harvests" aria-label="Search harvests" className="min-w-0 flex-1 bg-transparent outline-none" />
+              </form>
               {items}
               {!isPending && !data && (
                 <div className="mt-2 grid grid-cols-2 gap-3 border-t border-base-300 pt-4">
